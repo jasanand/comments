@@ -1,0 +1,33 @@
+Description: 
+Global Plugin to comment and un-comment different 
+source files in both normal and visual <Shift-V> mode
+
+Usage: 
+* For VIM 6 -
+  Stick this file in your ~/.vim/plugin directory or 
+  in some other 'plugin' directory that is in your runtime path
+* For VIM 5 -
+  Stick this file somewhere and 'source <path>/comments.vim' it from
+  your ~/.vimrc file
+
+I have provided the following key mappings:
+* To comment    <Ctrl-C> in both normal and visual <Shift-V> range select mode
+* To un-comment <Ctrl-X> in both normal and visual <Shift-V> range select mode
+
+These can be changed based on user's likings or usage:
+
+let g:comments_map_keys = 0
+
+" key-mappings for comment line in normal mode
+noremap  <silent> <C-L> :call CommentLine()<CR>
+" key-mappings for range comment lines in visual <Shift-V> mode
+vnoremap <silent> <C-L> :call RangeCommentLine()<CR>
+
+" key-mappings for un-comment line in normal mode
+noremap  <silent> <C-K> :call UnCommentLine()<CR>
+" key-mappings for range un-comment lines in visual <Shift-V> mode
+vnoremap <silent> <C-K> :call RangeUnCommentLine()<CR>
+
+For any comments or bug fixes raise issues or new feature requests
+
+http://www.vim.org/scripts/script.php?script_id=1528
